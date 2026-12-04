@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Sabari Arts</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" type="image/png" href="../assets/img/icon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+  <!-- ============ LOGIN ============ -->
+  <section class="login" id="loginView" hidden>
+    <form class="login-card" id="loginForm" autocomplete="on">
+      <img src="../assets/img/logo-sabari-arts.webp" alt="Sabari Arts" width="96" height="96">
+      <h1>Admin Login</h1>
+      <p class="muted">Manage your website, works and enquiries.</p>
+      <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" required autocomplete="username"></div>
+      <div class="field"><label for="l-pass">Password</label>
+        <div class="pass-wrap"><input id="l-pass" type="password" required autocomplete="current-password" minlength="6"><button type="button" class="eye" id="togglePass" aria-label="Show password">👁</button></div>
+      </div>
+      <button class="btn btn-gold btn-block" type="submit" id="loginBtn">Sign in</button>
+      <p class="form-msg" id="loginMsg" role="alert"></p>
+      <a class="back" href="../">← Back to website</a>
+    </form>
+  </section>
+
+  <!-- ============ SETUP NEEDED ============ -->
+  <section class="login" id="setupView" hidden>
+    <div class="login-card">
+      <img src="../assets/img/logo-sabari-arts.webp" alt="" width="96" height="96">
+      <h1>Setup needed</h1>
+      <p class="muted">The database is not connected yet. Open <code>assets/js/config.js</code> and paste your Supabase URL and anon key. Full steps are in <code>README.md</code>.</p>
+      <a class="btn btn-ghost btn-block" href="../">← Back to website</a>
+    </div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <div class="app" id="appView" hidden>
+    <aside class="side" id="side">
+      <div class="side-brand"><img src="../assets/img/logo-sabari-arts.webp" alt="" width="40" height="40"><span><b>Sabari Arts</b><small>Admin Panel</small></span></div>
+      <nav class="side-nav" id="sideNav">
+        <button data-tab="dashboard" class="active"><i>📊</i>Dashboard</button>
+        <button data-tab="works"><i>🖼️</i>Works / Gallery</button>
+        <button data-tab="enquiries"><i>📩</i>Enquiries <em class="pill" id="newCount" hidden>0</em></button>
+        <button data-tab="services"><i>🎨</i>Services</button>
+        <button data-tab="testimonials"><i>⭐</i>Testimonials</button>
+        <button data-tab="categories"><i>🏷️</i>Categories</button>
+        <button data-tab="settings"><i>⚙️</i>Site Settings</button>
+        <button data-tab="account"><i>🔐</i>Account &amp; Security</button>
+      </nav>
+      <div class="side-foot">
+        <a class="btn btn-ghost btn-sm btn-block" href="../" target="_blank" rel="noopener">View website ↗</a>
+        <button class="btn btn-sm btn-block btn-danger-ghost" id="logoutBtn">Sign out</button>
+      </div>
+    </aside>
+    <div class="side-scrim" id="scrim"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="burger" id="burger" aria-label="Menu">☰</button>
+        <h2 id="pageTitle">Dashboard</h2>
+        <span class="who" id="who"></span>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section class="tab" data-panel="dashboard">
+        <div class="kpis" id="kpis"></div>
+        <div class="grid2">
+          <div class="panel"><div class="panel-head"><h3>Latest enquiries</h3><button class="link" data-goto="enquiries">View all →</button></div><div id="dashEnq"></div></div>
+          <div class="panel"><div class="panel-head"><h3>Quick actions</h3></div>
+            <div class="quick">
+              <button class="qa" data-goto="works" data-action="upload"><i>⬆️</i>Upload new works</button>
+              <button class="qa" data-goto="settings"><i>✏️</i>Edit phone / address</button>
+              <button class="qa" data-goto="settings" data-action="announce"><i>📢</i>Post announcement</button>
+              <button class="qa" data-goto="testimonials" data-action="new"><i>⭐</i>Add a review</button>
+            </div>
+            <div id="setupHint"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORKS -->
+      <section class="tab" data-panel="works" hidden>
+        <div class="panel">
+          <div class="upload" id="dropZone">
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            <div class="upload-inner">
+              <i>⬆️</i>
+              <p><b>Drag &amp; drop designs here</b> or <button class="link" id="pickFiles" type="button">choose files</button></p>
+              <p class="muted small">JPG, PNG, WebP · images are auto-compressed to save space</p>
+              <div class="upload-opts"><label>Category <select id="uploadCat"></select></label><label class="chk"><input type="checkbox" id="uploadFeatured"> Featured</label></div>
+            </div>
+            <div class="progress" id="uploadProgress" hidden><div></div><span></span></div>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="workSearch" placeholder="Search works…" aria-label="Search works">
+          <select id="workFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+          <select id="workVis" aria-label="Filter by visibility"><option value="">All</option><option value="pub">Published</option><option value="hid">Hidden</option><option value="feat">Featured</option></select>
+          <span class="muted small" id="workCount"></span>
+          <button class="btn btn-ghost btn-sm" id="importStarter" hidden>Import starter gallery (15)</button>
+        </div>
+        <div class="works" id="worksGrid"></div>
+      </section>
+
+      <!-- ENQUIRIES -->
+      <section class="tab" data-panel="enquiries" hidden>
+        <div class="toolbar">
+          <input type="search" id="enqSearch" placeholder="Search name, phone, message…" aria-label="Search enquiries">
+          <select id="enqFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="new">New</option><option value="contacted">Contacted</option><option value="in-progress">In progress</option><option value="done">Done</option><option value="spam">Spam</option></select>
+          <button class="btn btn-ghost btn-sm" id="exportCsv">Export CSV</button>
+        </div>
+        <div id="enqList"></div>
+      </section>
+
+      <!-- SERVICES / TESTIMONIALS / CATEGORIES (generic lists) -->
+      <section class="tab" data-panel="services" hidden><div class="toolbar"><button class="btn btn-gold btn-sm" data-new="services">+ Add service</button></div><div class="list" id="list-services"></div></section>
+      <section class="tab" data-panel="testimonials" hidden><div class="toolbar"><button class="btn btn-gold btn-sm" data-new="testimonials">+ Add testimonial</button></div><div class="list" id="list-testimonials"></div></section>
+      <section class="tab" data-panel="categories" hidden><div class="toolbar"><button class="btn btn-gold btn-sm" data-new="categories">+ Add category</button></div><div class="list" id="list-categories"></div></section>
+
+      <!-- SETTINGS -->
+      <section class="tab" data-panel="settings" hidden>
+        <form class="panel settings" id="settingsForm"></form>
+      </section>
+
+      <!-- ACCOUNT -->
+      <section class="tab" data-panel="account" hidden>
+        <div class="grid2">
+          <form class="panel" id="passForm">
+            <h3>Change password</h3>
+            <div class="field"><label for="p-new">New password</label><input id="p-new" type="password" minlength="10" required autocomplete="new-password"></div>
+            <div class="field"><label for="p-new2">Confirm new password</label><input id="p-new2" type="password" minlength="10" required autocomplete="new-password"></div>
+            <div class="meter" id="passMeter"><div></div></div>
+            <p class="muted small">Use at least 10 characters with letters, numbers and a symbol.</p>
+            <button class="btn btn-gold" type="submit">Update password</button>
+          </form>
+          <div class="panel">
+            <h3>Security</h3>
+            <ul class="sec-list" id="secList"></ul>
+            <button class="btn btn-danger-ghost btn-sm" id="logoutAll">Sign out from all devices</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <dialog class="modal" id="modal">
+    <form method="dialog" class="modal-card" id="modalForm">
+      <header><h3 id="modalTitle"></h3><button type="button" class="x" id="modalClose" aria-label="Close">✕</button></header>
+      <div class="modal-body" id="modalBody"></div>
+      <footer><button type="button" class="btn btn-ghost btn-sm" id="modalCancel">Cancel</button><button type="submit" class="btn btn-gold btn-sm" id="modalSave">Save</button></footer>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="../assets/vendor/supabase-2.45.4.min.js" defer></script>
+  <script src="../assets/js/config.js" defer></script>
+  <script src="../assets/js/admin.js" defer></script>
+</body>
+</html>

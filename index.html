@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sabari Arts — Flex Banners, Posters, Photo Frames & Invitations</title>
+  <meta name="description" content="Sabari Arts designs custom flex banners, birthday posters, wedding designs, photo frames and invitation cards. Call or WhatsApp 9360994759.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:title" content="Sabari Arts — Frames & Flex">
+  <meta property="og:description" content="Custom flex banners, birthday & wedding posters, photo frames and invitations.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="announce" id="announce" hidden></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Sabari Arts home">
+        <img src="assets/img/logo-sabari-arts.webp" alt="" width="44" height="44">
+        <span><b data-bind="business_name">Sabari Arts</b><small data-bind="tagline">Frames &amp; Flex</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#works">Works</a>
+        <a href="#services">Services</a>
+        <a href="#process">How it works</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-gold btn-sm" data-wa href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <p class="eyebrow">Custom Design Studio</p>
+          <h1 data-bind="hero_title">Your Celebrations, Designed to Shine</h1>
+          <p class="lead" data-bind="hero_subtitle"></p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" data-wa data-wa-text="Hi Sabari Arts! I'd like to order a design." href="#" target="_blank" rel="noopener">Order on WhatsApp</a>
+            <a class="btn btn-ghost" href="#works">View Our Works</a>
+          </div>
+          <div class="stats">
+            <div><b data-bind="stat_designs">1000+</b><span>Designs</span></div>
+            <div><b data-bind="stat_customers">500+</b><span>Happy Customers</span></div>
+            <div><b data-bind="stat_years">5+</b><span>Years</span></div>
+          </div>
+        </div>
+        <div class="hero-art reveal" id="heroArt" aria-hidden="true"></div>
+      </div>
+      <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+    </section>
+
+    <!-- WORKS -->
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="script">Our Portfolio</p>
+          <h2>Recent Works</h2>
+          <p class="muted">Tap any design to view it full size. Like one? Order a similar design in one tap.</p>
+        </div>
+        <div class="filters" id="filters" role="tablist" aria-label="Filter works"></div>
+        <div class="gallery" id="gallery"></div>
+        <div class="center"><button class="btn btn-ghost" id="loadMore" hidden>Show more</button></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section section-dark" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="script">What We Do</p>
+          <h2>Our Services</h2>
+        </div>
+        <div class="services" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="script">Simple &amp; Quick</p>
+          <h2>How It Works</h2>
+        </div>
+        <ol class="steps">
+          <li class="reveal"><span>1</span><h3>Share Your Photos</h3><p>Send photos, names, date and your idea on WhatsApp or the form below.</p></li>
+          <li class="reveal"><span>2</span><h3>We Design</h3><p>We create a custom design matched to your event and theme.</p></li>
+          <li class="reveal"><span>3</span><h3>You Approve</h3><p>Review the preview and ask for changes until it's perfect.</p></li>
+          <li class="reveal"><span>4</span><h3>Print &amp; Deliver</h3><p>Get the digital file, flex print or framed copy — ready on time.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section section-dark" id="about">
+      <div class="container about">
+        <div class="about-logos reveal">
+          <img src="assets/img/logo-sabari-arts.webp" alt="Sabari Arts logo" width="300" height="300" loading="lazy">
+          <img src="assets/img/logo-frames-flex.webp" alt="Sabari Frames & Flex logo" width="180" height="180" loading="lazy" class="logo-2">
+        </div>
+        <div class="reveal">
+          <p class="script">About Us</p>
+          <h2 data-bind="about_title"></h2>
+          <p class="muted pre" data-bind="about_text"></p>
+          <ul class="ticks">
+            <li>Tamil &amp; English lettering</li>
+            <li>Fast turnaround for urgent events</li>
+            <li>Unlimited small corrections</li>
+            <li>Print-ready high-resolution output</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" id="reviews" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="script">Kind Words</p>
+          <h2>What Customers Say</h2>
+        </div>
+        <div class="reviews" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-dark" id="contact">
+      <div class="container contact">
+        <div class="reveal">
+          <p class="script">Let's Create</p>
+          <h2>Order Your Design</h2>
+          <p class="muted">Fill the form and we'll call you back — or reach us directly.</p>
+          <div class="contact-cards">
+            <a class="ccard" data-tel href="#"><i>📞</i><span><small>Call</small><b data-bind="phone"></b></span></a>
+            <a class="ccard" data-wa href="#" target="_blank" rel="noopener"><i>💬</i><span><small>WhatsApp</small><b>Chat with us</b></span></a>
+            <a class="ccard" id="mapLink" href="#" target="_blank" rel="noopener"><i>📍</i><span><small>Visit</small><b data-bind="address"></b></span></a>
+            <div class="ccard"><i>🕘</i><span><small>Hours</small><b data-bind="hours"></b></span></div>
+          </div>
+          <div class="socials" id="socials"></div>
+        </div>
+        <form class="form reveal" id="enquiryForm" novalidate autocomplete="on">
+          <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required minlength="2" maxlength="80" autocomplete="name"></div>
+          <div class="field"><label for="f-phone">Phone / WhatsApp *</label><input id="f-phone" name="phone" required inputmode="tel" maxlength="16" pattern="[0-9+ \-]{8,16}" autocomplete="tel"></div>
+          <div class="row2">
+            <div class="field"><label for="f-service">Service</label><select id="f-service" name="service"><option value="">Choose…</option></select></div>
+            <div class="field"><label for="f-date">Event date</label><input id="f-date" name="event_date" type="date"></div>
+          </div>
+          <div class="field"><label for="f-msg">Details</label><textarea id="f-msg" name="message" rows="4" maxlength="1000" placeholder="Names, size, theme, any ideas…"></textarea></div>
+          <!-- honeypot: humans never see or fill this -->
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-gold btn-block" type="submit">Send Enquiry</button>
+          <p class="form-note" id="formNote" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand"><img src="assets/img/logo-sabari-arts.webp" alt="" width="40" height="40" loading="lazy"><span><b data-bind="business_name">Sabari Arts</b><small data-bind="tagline">Frames &amp; Flex</small></span></div>
+      <p class="muted">© <span id="year"></span> <span data-bind="business_name">Sabari Arts</span>. All designs are property of their respective customers.</p>
+    </div>
+  </footer>
+
+  <a class="fab" data-wa data-wa-text="Hi Sabari Arts!" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.4 3.4 14.8 14.8 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c0-.2-.3-.3-.6-.5z"/></svg>
+  </a>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Design preview" hidden>
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption><span id="lbTitle"></span><a class="btn btn-gold btn-sm" id="lbOrder" target="_blank" rel="noopener" href="#">Order similar</a></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script src="assets/vendor/supabase-2.45.4.min.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
